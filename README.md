@@ -4,19 +4,6 @@ A big clock for Tessera's screensaver, in the colours you choose. Ora (Greek for
 minutes in two boxes as large as the screen allows, with the date, the weather's icon and the outside temperature under
 them.
 
-![Ora on a 10-inch, a 4-inch square and a 2.8-inch screen](https://raw.githubusercontent.com/CooLaToS/tessera-plugin-ora/main/store.png)
-
-## Set up
-
-1. In Tessera, open **Plugins**, choose **Add with a link** and paste `https://github.com/CooLaToS/tessera-plugin-ora`
-   (or find **Ora** in the list once it is listed there). Add it to a screen; the screen builds once.
-2. Open the screen's **Settings** and the **Screensaver** card. Turn on **Show in standby** (the screen needs
-   **Auto standby** on too).
-3. Click the **Clock** step and choose **Ora** under **Face**.
-4. Pick the colours, the style and the size in the same drawer.
-5. For the weather's icon: in the same drawer, press **+** beside the clock, add your weather entity and choose
-   **Icon** under **Shows**.
-
 ## Examples
 
 Every picture is the real firmware with Ora, drawn by Tessera's plugin bench on a Guition 4-inch (480 x 480) unless it
@@ -43,6 +30,20 @@ says otherwise. Under each one, the options that make it.
 
 </details>
 
+## Set up
+
+Ora needs Tessera 0.4.102 or newer (firmware 0.64.0, plugin API 0.29). With an older Tessera the build stops with
+"Plugin ora wants plugin API 0.29": update Tessera in Home Assistant first, then build the screen again.
+
+1. In Tessera, open **Plugins**, choose **Add with a link** and paste `https://github.com/CooLaToS/tessera-plugin-ora`
+   (or find **Ora** in the list). Add it to a screen; the screen builds once.
+2. Open the screen's **Settings** and the **Screensaver** card. Turn on **Show in standby** (the screen needs
+   **Auto standby** on too).
+3. Click the **Clock** step and choose **Ora** under **Face**.
+4. Pick the colours, the style and the size in the same drawer.
+5. For the weather's icon: in the same drawer, press **+** beside the clock, add your weather entity and choose
+   **Icon** under **Shows**.
+
 ## Options
 
 - **Hours colour** and **Minutes colour**: Gold (default), Champagne, Amber, Orange, Red, Pink, Purple, Blue, Teal,
@@ -63,6 +64,9 @@ says otherwise. Under each one, the options that make it.
 
 ## Tried on
 
+- **In homes**: on 26 November 2026 the Tessera Plugins page counted 12 homes running Ora on six kinds of screen
+  (the Guition 4-inch, 10.1-inch, 7-inch and 4.3-inch, the Waveshare 4.3-inch and 4-inch), rated 4.3 of 5 from 3
+  ratings.
 - **Real screens**: two Guition ESP32-S3-4848S040 (4-inch, 480 x 480) running Ora 1.0 on Tessera 0.4.99 and firmware
   0.62.0, one on a wall and one on a desk: the gold flip cards in Large, the minute changing, the seconds dot, the date
   and the temperature, in standby by day. The other styles and colours are from the bench so far.
@@ -105,7 +109,7 @@ uv run tests/run.py unit         # only the unit tests of the face's logic (seco
 - **unit**: `components/ora/ora_logic.h` (the choices, the time and date texts, the line under the clock, where every
   part stands on every kind of screen, and the contrast of every colour on every box) compiled for your computer with
   the sanitizers, `tests/test_logic.cpp`.
-- **check**: Tessera's `tools/check.py`.
+- **check**: [tessera-plugins](https://github.com/MaxGramser/tessera-plugins)' `tools/check.py`.
 - **bench**: Tessera's bench in strict mode: the showcase on four kinds of screen, then the layout combinations of
   `tests/combos.py` on the Guition 4-inch. Any finding fails. `ORA_FULL=1` renders all 486 combinations.
 
